@@ -20,7 +20,8 @@
       "@domain/*": ["./src/app/domain/*"],
       "@ui/*": ["./src/app/ui/*"],
       "@core/*": ["./src/app/core/*"],
-      "@util/*": ["./src/app/util/*"]
+      "@util/*": ["./src/app/util/*"],
+      "@env": ["./src/environments/environment.ts"]
     }
   },
   "angularCompilerOptions": {
