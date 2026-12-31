@@ -1,0 +1,18 @@
+#!/bin/sh
+# See the README
+
+msg=$(head -n 1 "$1")
+
+case "$msg" in
+  Merge\ *|Revert\ *|fixup!*|squash!*) exit 0 ;;
+esac
+
+if ! echo "$msg" | grep -Eq '^(feat|fix|refactor|test|docs|style|perf|build|ci|chore)(\([a-z0-9-]+\))?!?: [^ ].*[^.]$'; then
+  echo "Bad commit message, expected something like: feat(web): add the login page" >&2
+  exit 1
+fi
+
+if [ ${#msg} -gt 72 ]; then
+  echo "Commit message too long (${#msg}/72)" >&2
+  exit 1
+fi
