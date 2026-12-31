@@ -12,12 +12,24 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@shell/*": ["./src/app/shell/*"],
+      "@pages/*": ["./src/app/pages/*"],
+      "@domain/*": ["./src/app/domain/*"],
+      "@ui/*": ["./src/app/ui/*"],
+      "@core/*": ["./src/app/core/*"],
+      "@util/*": ["./src/app/util/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true
+    "strictInputAccessModifiers": true,
+    "extendedDiagnostics": {
+      "defaultCategory": "error"
+    }
   },
   "files": [],
   "references": [
