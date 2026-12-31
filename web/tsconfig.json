@@ -21,6 +21,7 @@
       "@ui/*": ["./src/app/ui/*"],
       "@core/*": ["./src/app/core/*"],
       "@util/*": ["./src/app/util/*"],
+      "@i18n": ["./src/app/i18n/index.ts"],
       "@env": ["./src/environments/environment.ts"]
     }
   },

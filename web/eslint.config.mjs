@@ -14,7 +14,7 @@ const layer = (name, forbidden) => ({
         patterns: [
           { group: ['@domain/*/*'], message: "Import from the domain's index.ts." },
           {
-            group: forbidden.map((target) => `@${target}/**`),
+            group: forbidden.flatMap((target) => [`@${target}`, `@${target}/**`]),
             message: `Not allowed from ${name}.`,
           },
         ],
@@ -22,6 +22,9 @@ const layer = (name, forbidden) => ({
     ],
   },
 });
+
+const TEXT_ATTRIBUTES =
+  '/^(brand|heading|label|title|description|placeholder|alt|hint|.*Label|aria-label|aria-description)$/';
 
 export default defineConfig(
   globalIgnores(['dist', 'coverage', '.angular']),
@@ -60,11 +63,28 @@ export default defineConfig(
       '@angular-eslint/template/prefer-self-closing-tags': 'error',
     },
   },
+  {
+    files: ['src/app/**/*.html'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          'Text[value=/\\p{L}/u]',
+          `TextAttribute[name=${TEXT_ATTRIBUTES}][value=/\\p{L}/u]`,
+          ...[0, 1, 2, 3].flatMap((index) => [
+            `BoundText Interpolation[strings.${index}=/\\p{L}/u]`,
+            `BoundAttribute[name=${TEXT_ATTRIBUTES}] Interpolation[strings.${index}=/\\p{L}/u]`,
+          ]),
+        ].map((selector) => ({ selector, message: 'Write this text in src/app/i18n.' })),
+      ],
+    },
+  },
   layer('shell', ['pages']),
   layer('pages', ['pages', 'shell']),
   layer('domain', ['pages', 'shell']),
-  layer('ui', ['pages', 'shell', 'domain']),
+  layer('ui', ['pages', 'shell', 'domain', 'i18n']),
   layer('core', ['pages', 'shell', 'domain', 'ui']),
-  layer('util', ['pages', 'shell', 'domain', 'ui', 'core']),
+  layer('util', ['pages', 'shell', 'domain', 'ui', 'core', 'i18n']),
+  layer('i18n', ['pages', 'shell', 'domain', 'ui', 'core', 'util']),
   prettier,
 );

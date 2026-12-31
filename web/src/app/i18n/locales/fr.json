@@ -1,0 +1,45 @@
+{
+  "app": {
+    "name": "Shelfy"
+  },
+  "common": {
+    "actions": {
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "confirmation": {
+      "title": "Are you sure ?"
+    }
+  },
+  "shell": {
+    "navigation": {
+      "home": "Home",
+      "library": "Library",
+      "community": "Community",
+      "people": "Social",
+      "search": "Search"
+    },
+    "account": {
+      "profile": "Profile",
+      "notifications": "Notifications",
+      "settings": "Settings",
+      "signIn": "Sign in",
+      "signOut": {
+        "label": "Sign out",
+        "title": "Sign out ?",
+        "message": "You will need to sign in again to access your account."
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Your library",
+      "description": "Library content."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page does not exist or has moved.",
+      "backHome": "Back to home"
+    }
+  }
+}
