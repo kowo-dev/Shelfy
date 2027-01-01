@@ -12,7 +12,7 @@ const FORBIDDEN = {
   shell: ['pages'],
   pages: ['pages', 'shell'],
   domain: ['pages', 'shell'],
-  ui: ['pages', 'shell', 'domain', 'i18n'],
+  ui: ['pages', 'shell', 'domain'],
   core: ['pages', 'shell', 'domain', 'ui'],
   util: ['pages', 'shell', 'domain', 'ui', 'core', 'i18n'],
   i18n: ['pages', 'shell', 'domain', 'ui', 'core', 'util'],

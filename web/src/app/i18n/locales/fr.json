@@ -5,10 +5,17 @@
   "common": {
     "actions": {
       "cancel": "Cancel",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "close": "Close",
+      "dismissNotification": "Dismiss notification"
     },
     "confirmation": {
       "title": "Are you sure ?"
+    },
+    "labels": {
+      "accountMenu": "Account menu",
+      "breadcrumb": "Breadcrumb",
+      "loading": "Loading"
     }
   },
   "shell": {

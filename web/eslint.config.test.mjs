@@ -32,7 +32,6 @@ const REFUSED = [
   ['a higher layer, as a type', 'ui/a.ts', "export type B = import('@shell/shell').Shell;\n"],
   ['a higher layer, re-exported', 'ui/a.ts', "export { a } from '@domain/library';\n"],
   ['a higher layer, all re-exported', 'ui/a.ts', "export * from '@domain/library';\n"],
-  ['translations from ui', 'ui/a.ts', from('@i18n')],
   ['a lower layer, relative', 'ui/page/page.ts', from('../../util/path-of')],
   ['another page', 'pages/media/media.ts', from('@pages/home/home')],
   ['another page, relative', 'pages/media/media.ts', from('../home/home')],
@@ -54,6 +53,7 @@ const REFUSED = [
 ];
 
 const ALLOWED = [
+  ['translations from ui', 'ui/a.ts', from('@i18n')],
   ['a lower layer', 'pages/media/media.ts', from('@ui/button/button')],
   ['a neighbour in ui', 'ui/page/page.ts', from('../button/button')],
   ['a file of the same page', 'pages/media/parts/cast.ts', from('../media-data')],
