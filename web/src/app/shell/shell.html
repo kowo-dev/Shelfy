@@ -1,0 +1,43 @@
+<div class="flex h-dvh flex-col overflow-hidden">
+  <shelfy-nav-bar
+    [brand]="'app.name' | translate"
+    [links]="links()"
+    [scrollTarget]="main"
+    [overlay]="true"
+  >
+    <shelfy-nav-search>{{ 'shell.navigation.search' | translate }}</shelfy-nav-search>
+    @if (user(); as account) {
+      <shelfy-account-menu [user]="account">
+        @for (link of accountLinks; track link.path) {
+          <a shelfyAccountMenuItem [icon]="link.icon" [routerLink]="link.path">{{
+            link.label | translate
+          }}</a>
+        }
+        <button shelfyAccountMenuItem type="button" icon="logout" (click)="signOut()">
+          {{ 'shell.account.signOut.label' | translate }}
+        </button>
+      </shelfy-account-menu>
+    } @else {
+      <shelfy-button size="sm" variant="primary" (click)="signIn()">
+        {{ 'shell.account.signIn' | translate }}
+      </shelfy-button>
+    }
+  </shelfy-nav-bar>
+  <main
+    #main
+    shelfyPage
+    tabindex="-1"
+    class="scroll-pt-(--nav-bar-height) pt-[calc(4rem+2.5rem)] outline-none md:pt-[calc(var(--nav-bar-height)+2.5rem)]"
+  >
+    <router-outlet />
+  </main>
+  <shelfy-bottom-nav
+    class="md:hidden"
+    [links]="links()"
+    [button]="{ icon: 'search', label: 'shell.navigation.search' | translate }"
+    [scrollTarget]="main"
+  />
+</div>
+
+<shelfy-confirm-dialog />
+<shelfy-toast-container />
