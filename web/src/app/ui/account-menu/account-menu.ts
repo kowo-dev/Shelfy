@@ -78,12 +78,13 @@ let nextId = 0;
   `,
 })
 export class AccountMenu {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   readonly user = input.required<AccountUser>();
 
   protected readonly menuId = `shelfy-account-menu-${nextId++}`;
   protected readonly open = signal(false);
 
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   constructor() {

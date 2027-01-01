@@ -4,6 +4,7 @@ import angular from 'angular-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
 import tailwind from 'eslint-plugin-better-tailwindcss';
+import perfectionist from 'eslint-plugin-perfectionist';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tseslint from 'typescript-eslint';
 
@@ -69,6 +70,12 @@ const layers = {
 const TEXT_ATTRIBUTES =
   '/^(brand|heading|label|title|description|placeholder|alt|hint|.*Label|aria-label|aria-description)$/';
 
+const MEMBER_GROUPS = [
+  { groupName: 'inject', elementValuePattern: '^inject[<(]' },
+  { groupName: 'input', elementValuePattern: '^(input|model)[.<(]' },
+  { groupName: 'output', elementValuePattern: '^output[<(]' },
+];
+
 const CLASS_CONSTANTS = {
   kind: 'variable',
   name: '^[A-Z][A-Z_]*$',
@@ -118,6 +125,10 @@ export default defineConfig(
       '@angular-eslint/prefer-output-emitter-ref': 'error',
       '@angular-eslint/prefer-signals': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/prefer-nullish-coalescing': [
+        'error',
+        { ignorePrimitives: { string: true } },
+      ],
     },
   },
   {
@@ -162,6 +173,30 @@ export default defineConfig(
               importNames: ['HttpClient', 'httpResource'],
               message: 'Call the server from core or an *-api.ts file.',
             },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/app/**/*.ts'],
+    plugins: { perfectionist },
+    rules: {
+      'perfectionist/sort-classes': [
+        'error',
+        {
+          type: 'unsorted',
+          newlinesBetween: 'ignore',
+          customGroups: MEMBER_GROUPS,
+          groups: [
+            'inject',
+            'input',
+            'output',
+            ['property', 'function-property'],
+            'constructor',
+            'method',
+            'protected-method',
+            'private-method',
           ],
         },
       ],

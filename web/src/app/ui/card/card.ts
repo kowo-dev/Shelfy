@@ -57,9 +57,9 @@ export class Card {
   readonly edited = output<void>();
 
   protected readonly chosen = computed(() => this.selecting() && this.selected());
+  protected readonly row = computed(() => this.grid?.size() === 'row');
   private readonly shrink = computed(() => (this.chosen() && !this.row() ? ' scale-96' : ''));
 
-  protected readonly row = computed(() => this.grid?.size() === 'row');
   protected readonly areaClass =
     'cursor-pointer truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg after:outline-offset-4 after:outline-brand-ink focus-visible:after:outline-2';
   protected readonly hostClass = computed(() => {
