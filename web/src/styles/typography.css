@@ -1,0 +1,24 @@
+@utility heading-page {
+  @apply font-display text-display font-extrabold text-balance text-text;
+}
+
+@utility heading-window {
+  @apply font-display text-title font-extrabold text-text;
+}
+
+@utility heading-section {
+  @apply font-display text-xl font-bold text-text;
+}
+
+@utility heading-item {
+  @apply font-display font-bold tracking-[-0.015em] text-text;
+}
+
+@utility label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}

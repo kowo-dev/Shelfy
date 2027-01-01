@@ -1,0 +1,24 @@
+@layer components {
+  .shelfy-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    vertical-align: middle;
+    line-height: 0;
+    width: var(--shelfy-icon-size, 18px);
+    height: var(--shelfy-icon-size, 18px);
+  }
+
+  .shelfy-icon > ng-icon {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    line-height: 0;
+  }
+
+  .shelfy-icon > ng-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

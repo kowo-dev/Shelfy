@@ -1,0 +1,189 @@
+@theme {
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-smooth) both;
+  --animate-fade-out: fade-out var(--duration-fast) var(--ease-leave) both;
+  --animate-rise-in: rise-in var(--duration-base) var(--ease-smooth) both;
+  --animate-sink-out: sink-out var(--duration-fast) var(--ease-leave) both;
+  --animate-pop-in: pop-in var(--duration-base) var(--ease-smooth) both;
+  --animate-pop-out: pop-out var(--duration-fast) var(--ease-leave) both;
+  --animate-toast-in: rise-in var(--duration-base) var(--ease-smooth) both;
+  --animate-toast-out: sink-out var(--duration-fast) var(--ease-leave) both;
+  --animate-collapse-in: collapse-in var(--duration-base) var(--ease-smooth) both;
+  --animate-collapse-out: collapse-out var(--duration-fast) var(--ease-leave) both;
+  --animate-count-in: count-in var(--duration-base) var(--ease-smooth);
+  --animate-count-out: count-out var(--duration-base) var(--ease-smooth) forwards;
+  --animate-pulse-confirm: pulse-confirm var(--duration-base) var(--ease-smooth);
+  --animate-sec-in: rise-in var(--duration-slow) var(--ease-smooth) backwards;
+  --animate-overlay-in: fade-in var(--duration-slow) var(--ease-smooth) both;
+  --animate-overlay-out: fade-out var(--duration-base) var(--ease-leave) both;
+  --animate-sheet-in: sheet-in var(--duration-slow) var(--ease-smooth) both;
+  --animate-sheet-out: sheet-out var(--duration-base) var(--ease-leave) both;
+  --animate-drawer-in: drawer-in var(--duration-slow) var(--ease-smooth) both;
+  --animate-drawer-out: drawer-out var(--duration-base) var(--ease-leave) both;
+  --animate-window-out: pop-out var(--duration-base) var(--ease-leave) both;
+  --animate-window-sink: sink-out var(--duration-base) var(--ease-leave) both;
+  --animate-leave: leave var(--duration-base) both;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes leave {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes sink-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawer-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes collapse-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@keyframes collapse-out {
+  from {
+    grid-template-rows: 1fr;
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-confirm {
+  40% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes count-out {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-fade-in: fade-in 150ms linear both;
+    --animate-fade-out: fade-out 120ms linear both;
+    --animate-rise-in: fade-in 150ms linear both;
+    --animate-sink-out: fade-out 120ms linear both;
+    --animate-pop-in: fade-in 150ms linear both;
+    --animate-pop-out: fade-out 120ms linear both;
+    --animate-sheet-in: fade-in 150ms linear both;
+    --animate-sheet-out: fade-out 120ms linear both;
+    --animate-drawer-in: fade-in 150ms linear both;
+    --animate-drawer-out: fade-out 120ms linear both;
+    --animate-toast-in: fade-in 150ms linear both;
+    --animate-toast-out: fade-out 120ms linear both;
+    --animate-collapse-in: fade-in 150ms linear both;
+    --animate-collapse-out: fade-out 120ms linear both;
+    --animate-pulse-confirm: none;
+    --animate-count-in: fade-in 150ms linear;
+    --animate-count-out: fade-out 120ms linear forwards;
+    --animate-overlay-in: fade-in 150ms linear both;
+    --animate-overlay-out: fade-out 120ms linear both;
+    --animate-pulse: none;
+    --animate-shimmer: none;
+    --animate-window-out: fade-out 120ms linear both;
+    --animate-window-sink: fade-out 120ms linear both;
+    --animate-leave: leave 120ms both;
+    --animate-sec-in: none;
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    }
+  }
+}
+
+@utility stagger-* {
+  animation-delay: calc(--value(integer) * 40ms);
+}
