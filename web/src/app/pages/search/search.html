@@ -1,0 +1,8 @@
+<shelfy-page-hero
+  [heading]="'pages.search.title' | translate"
+  [description]="
+    resultCount()
+      ? ('pages.search.result' | translate: { resultCount: resultCount() })
+      : ('pages.search.description' | translate)
+  "
+/>

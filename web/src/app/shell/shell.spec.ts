@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { ApiError } from '@core/api/api-error';
 import { Session } from '@core/session/session';
 import { type Account, AccountStore } from '@domain/account';
@@ -54,6 +54,16 @@ describe('Shell', () => {
     expect(element.querySelector('shelfy-account-menu')).not.toBeNull();
     expect(element.querySelector('a[href="/library"]')).not.toBeNull();
   });
+
+  it.each(['shelfy-nav-search button', 'shelfy-bottom-nav button'])(
+    'opens the search from %s',
+    async (button) => {
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+      const { element } = await setup();
+      element.querySelector<HTMLElement>(button)!.click();
+      expect(navigate).toHaveBeenCalledExactlyOnceWith('/search');
+    },
+  );
 
   it('says when the session has expired', async () => {
     await setup();

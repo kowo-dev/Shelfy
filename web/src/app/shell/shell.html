@@ -5,7 +5,9 @@
     [scrollTarget]="main"
     [overlay]="true"
   >
-    <shelfy-nav-search>{{ 'shell.navigation.search' | translate }}</shelfy-nav-search>
+    <shelfy-nav-search (opened)="openSearch()">{{
+      'shell.navigation.search' | translate
+    }}</shelfy-nav-search>
     @if (user(); as account) {
       <shelfy-account-menu [user]="account">
         @for (link of accountLinks; track link.path) {
@@ -36,6 +38,7 @@
     [links]="links()"
     [button]="{ icon: 'search', label: 'shell.navigation.search' | translate }"
     [scrollTarget]="main"
+    (action)="openSearch()"
   />
 </div>
 

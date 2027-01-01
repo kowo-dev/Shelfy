@@ -29,6 +29,13 @@ describe('routes', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Shelfy');
   });
 
+  it('should show the search page', async () => {
+    const harness = await RouterTestingHarness.create('/search');
+    await harness.fixture.whenStable();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Search');
+    expect(TestBed.inject(Title).getTitle()).toBe('Search · Shelfy');
+  });
+
   it('should darken the bar only once the page is scrolled', async () => {
     const harness = await RouterTestingHarness.create('/');
     await harness.fixture.whenStable();

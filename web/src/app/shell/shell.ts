@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { errorMessage } from '@core/api/error-message';
 import { Session } from '@core/session/session';
 import { AccountStore } from '@domain/account';
@@ -42,6 +42,7 @@ export class Shell {
   private readonly confirm = inject(ConfirmService);
   private readonly language = inject(LanguageService);
   private readonly toasts = inject(ToastService);
+  private readonly router = inject(Router);
 
   protected readonly user = this.account.user;
 
@@ -75,6 +76,10 @@ export class Shell {
     } catch (error) {
       this.toasts.error(this.language.translate(errorMessage(error)));
     }
+  }
+
+  protected openSearch(): void {
+    void this.router.navigateByUrl('/search');
   }
 
   private warnIfUnreachable(): void {

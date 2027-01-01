@@ -20,6 +20,11 @@ export const routes: Routes = [
         loadComponent: () => import('@pages/login/login').then((m) => m.Login),
       },
       {
+        path: 'search',
+        title: 'pages.search.title' satisfies TranslationKey,
+        loadComponent: () => import('@pages/search/search').then((m) => m.Search),
+      },
+      {
         path: '**',
         title: 'pages.notFound.title' satisfies TranslationKey,
         loadComponent: () => import('@pages/not-found/not-found').then((m) => m.NotFound),

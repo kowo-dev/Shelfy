@@ -62,11 +62,11 @@
   "pages": {
     "home": {
       "title": "Your library",
-      "description": "Library content."
+      "description": "Everything you've watched, played and read, all in one place."
     },
     "notFound": {
       "title": "Page not found",
-      "description": "This page does not exist or has moved.",
+      "description": "The link may be broken, or the page may have moved.",
       "backHome": "Back to home"
     },
     "login": {
@@ -75,6 +75,11 @@
       "email": "Email",
       "password": "Password",
       "submit": "Sign in"
+    },
+    "search": {
+      "title": "Search",
+      "result": "Results found: {resultCount}",
+      "description": "Find something new for your shelf."
     }
   }
 }
