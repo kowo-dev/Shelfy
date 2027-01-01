@@ -51,6 +51,7 @@ describe('CatalogApi', () => {
           title: 'The Witcher 3',
           posterPath: 'co4vw0',
           releaseYear: 2015,
+          voteAverage: 9.2,
           overview: 'A monster hunter.',
           isInCollection: true,
         },
@@ -66,6 +67,7 @@ describe('CatalogApi', () => {
           title: 'The Witcher 3',
           coverUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4vw0.jpg',
           year: 2015,
+          score: 9.2,
         },
       ],
       hasNextPage: true,
@@ -74,12 +76,22 @@ describe('CatalogApi', () => {
   });
 
   it.each([
-    ['tmdb', '/abc.jpg', 'https://image.tmdb.org/t/p/w342/abc.jpg'],
+    ['tmdb', '/abc.jpg', 'https://image.tmdb.org/t/p/w500/abc.jpg'],
     ['anilist', 'https://img.example/a.png', 'https://img.example/a.png'],
     ['tmdb', null, null],
     ['igdb', '', null],
   ])('builds the %s cover from %s', (provider, posterPath, coverUrl) => {
     expect(coverOf(provider, posterPath)).toBe(coverUrl);
+  });
+
+  it('reads a zero score as no score', () => {
+    const result = { provider: 'igdb', mediaType: 'game', externalId: '1', title: 'A' };
+    const page = search('game', {
+      results: [{ ...result, posterPath: null, releaseYear: null, voteAverage: 0 }],
+      hasMore: false,
+      unavailableProviders: [],
+    });
+    expect(page?.items[0]?.score).toBeNull();
   });
 
   it('reports the providers that did not answer', () => {

@@ -11,6 +11,7 @@ interface SearchResultDto {
   title: string;
   posterPath: string | null;
   releaseYear: number | null;
+  voteAverage: number | null;
 }
 
 interface SearchResponseDto {
@@ -40,7 +41,7 @@ function toCoverUrl(provider: Provider, posterPath: string | null): string | nul
     case 'igdb':
       return `https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${posterPath}.jpg`;
     case 'tmdb':
-      return `https://image.tmdb.org/t/p/w342${posterPath}`;
+      return `https://image.tmdb.org/t/p/w500${posterPath}`;
     default:
       return posterPath;
   }
@@ -53,6 +54,7 @@ function toMediaSummary({
   title,
   posterPath,
   releaseYear,
+  voteAverage,
 }: SearchResultDto): MediaSummary {
   return {
     reference: {
@@ -63,5 +65,6 @@ function toMediaSummary({
     title,
     coverUrl: toCoverUrl(provider, posterPath),
     year: releaseYear,
+    score: voteAverage === 0 ? null : voteAverage,
   };
 }

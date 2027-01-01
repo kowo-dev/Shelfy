@@ -13,6 +13,7 @@ export interface MediaSummary {
   title: string;
   coverUrl: string | null;
   year: number | null;
+  score: number | null;
 }
 
 export interface SearchPage {
