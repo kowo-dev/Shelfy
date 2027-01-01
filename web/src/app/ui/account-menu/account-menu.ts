@@ -115,7 +115,9 @@ export class AccountMenu {
   }
 
   protected onMenuClick(event: MouseEvent): void {
-    if ((event.target as Element).closest('[role="menuitem"]')) this.open.set(false);
+    if (!(event.target as Element).closest('[role="menuitem"]')) return;
+    this.trigger().nativeElement.focus();
+    this.open.set(false);
   }
 
   protected onEscape(event: Event): void {

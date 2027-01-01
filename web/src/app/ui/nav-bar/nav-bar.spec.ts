@@ -116,13 +116,14 @@ describe('NavBar', () => {
     expect(menu()).toBeNull();
   });
 
-  it('closes the menu once a row is chosen', async () => {
+  it('closes the menu once a row is chosen, and gives the focus back to the avatar', async () => {
     const { host, fixture, menu, openMenu } = await setup();
     await openMenu();
     menu()!.querySelector<HTMLElement>('button')!.click();
     await fixture.whenStable();
     expect(host.signOuts).toBe(1);
     expect(menu()).toBeNull();
+    expect(document.activeElement?.getAttribute('aria-haspopup')).toBe('menu');
   });
 
   it('closes the menu when the focus goes elsewhere', async () => {
