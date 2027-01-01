@@ -1,27 +1,69 @@
+import path from 'node:path';
+
 import eslint from '@eslint/js';
 import angular from 'angular-eslint';
 import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-// Imports only go down: pages and shell > domain > ui > core > util
-const layer = (name, forbidden) => ({
-  files: [`src/app/${name}/**/*.ts`],
-  rules: {
-    'no-restricted-imports': [
-      'error',
-      {
-        patterns: [
-          { group: ['@domain/*/*'], message: "Import from the domain's index.ts." },
-          {
-            group: forbidden.flatMap((target) => [`@${target}`, `@${target}/**`]),
-            message: `Not allowed from ${name}.`,
-          },
-        ],
-      },
-    ],
+const APP = path.join(import.meta.dirname, 'src/app');
+
+const FORBIDDEN = {
+  shell: ['pages'],
+  pages: ['pages', 'shell'],
+  domain: ['pages', 'shell'],
+  ui: ['pages', 'shell', 'domain', 'i18n'],
+  core: ['pages', 'shell', 'domain', 'ui'],
+  util: ['pages', 'shell', 'domain', 'ui', 'core', 'i18n'],
+  i18n: ['pages', 'shell', 'domain', 'ui', 'core', 'util'],
+};
+
+const DOMAINS = ['account', 'catalog', 'library', 'social', 'notifications'];
+
+function locate(file) {
+  const [layer, folder] = path.relative(APP, file).split(path.sep);
+  return { layer, folder: layer === 'domain' || layer === 'pages' ? folder : undefined };
+}
+
+function importProblem(file, source) {
+  const from = locate(file);
+  if (!Object.hasOwn(FORBIDDEN, from.layer)) return null;
+
+  if (/^\.\.?(\/|$)/.test(source)) {
+    const to = locate(path.resolve(path.dirname(file), source));
+    const inside = to.layer === from.layer && to.folder === from.folder;
+    return inside ? null : `Use an alias to import from outside ${from.folder ?? from.layer}.`;
+  }
+
+  const [, layer, folder, deep] = /^@(\w+)(?:\/([^/]+)(\/.*)?)?$/.exec(source) ?? [];
+  if (FORBIDDEN[from.layer].includes(layer)) return `Not allowed from ${from.layer}.`;
+  if (layer !== 'domain') return null;
+  if (deep) return "Import from the domain's index.ts.";
+  if (!DOMAINS.includes(folder)) return `Add ${folder} to DOMAINS in eslint.config.mjs.`;
+  if (from.layer !== 'domain') return null;
+  if (!DOMAINS.includes(from.folder)) return `Add ${from.folder} to DOMAINS in eslint.config.mjs.`;
+  if (folder === from.folder) return 'Use a relative path inside a domain.';
+  return DOMAINS.indexOf(folder) < DOMAINS.indexOf(from.folder)
+    ? null
+    : `Not allowed from ${from.folder}.`;
+}
+
+const layers = {
+  create(context) {
+    const check = (node) => {
+      const source = node.source?.value ?? node.source?.quasis?.[0].value.cooked;
+      const message = typeof source === 'string' && importProblem(context.filename, source);
+      if (message) context.report({ node: node.source, message: `'${source}': ${message}` });
+    };
+    return {
+      ImportDeclaration: check,
+      ExportNamedDeclaration: check,
+      ExportAllDeclaration: check,
+      ImportExpression: check,
+      TSImportType: check,
+    };
   },
-});
+};
 
 const TEXT_ATTRIBUTES =
   '/^(brand|heading|label|title|description|placeholder|alt|hint|.*Label|aria-label|aria-description)$/';
@@ -65,6 +107,7 @@ export default defineConfig(
   },
   {
     files: ['src/app/**/*.html'],
+    ignores: ['**/*.spec.ts/**'],
     rules: {
       'no-restricted-syntax': [
         'error',
@@ -79,12 +122,28 @@ export default defineConfig(
       ],
     },
   },
-  layer('shell', ['pages']),
-  layer('pages', ['pages', 'shell']),
-  layer('domain', ['pages', 'shell']),
-  layer('ui', ['pages', 'shell', 'domain', 'i18n']),
-  layer('core', ['pages', 'shell', 'domain', 'ui']),
-  layer('util', ['pages', 'shell', 'domain', 'ui', 'core', 'i18n']),
-  layer('i18n', ['pages', 'shell', 'domain', 'ui', 'core', 'util']),
+  {
+    files: ['src/app/**/*.ts'],
+    plugins: { shelfy: { rules: { layers } } },
+    rules: { 'shelfy/layers': 'error' },
+  },
+  {
+    files: ['src/app/**/*.ts'],
+    ignores: ['src/app/core/**', 'src/app/{domain,pages}/**/*-api{,.spec}.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/common/http',
+              importNames: ['HttpClient', 'httpResource'],
+              message: 'Call the server from core or an *-api.ts file.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 );
