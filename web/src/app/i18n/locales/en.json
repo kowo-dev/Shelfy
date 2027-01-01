@@ -16,6 +16,13 @@
       "accountMenu": "Account menu",
       "breadcrumb": "Breadcrumb",
       "loading": "Loading"
+    },
+    "errors": {
+      "unexpected": "An unexpected error occurred. Please try again.",
+      "unreachable": "Shelfy can't be reached. Check your connection and try again.",
+      "tooManyRequests": "Too many attempts. Please wait a minute.",
+      "invalidCredentials": "Invalid email or password.",
+      "emailNotVerified": "Please verify your email before signing in."
     }
   },
   "shell": {
