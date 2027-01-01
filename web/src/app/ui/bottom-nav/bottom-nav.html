@@ -1,0 +1,42 @@
+@if (links().length) {
+  <nav
+    class="fixed inset-x-0 bottom-0 z-40 flex h-[calc(4.125rem+env(safe-area-inset-bottom))] items-center justify-around bg-bar/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl [-webkit-tap-highlight-color:transparent]"
+  >
+    @for (link of links(); track link.path; let i = $index) {
+      @if (button(); as round) {
+        @if (i === middle()) {
+          <ng-container
+            [ngTemplateOutlet]="action"
+            [ngTemplateOutletContext]="{ $implicit: round }"
+          />
+        }
+      }
+      <a
+        [routerLink]="link.path"
+        [queryParams]="link.query ?? null"
+        class="relative flex h-full flex-1 touch-manipulation flex-col items-center justify-center gap-1 text-text-muted transition-[color,scale] focus-visible:-outline-offset-2 active:scale-press [&.active]:text-text"
+        [class.active]="isActive(link)"
+        [attr.aria-current]="isActive(link) ? 'page' : null"
+        (click)="onTab(link)"
+      >
+        @if (link.icon) {
+          <shelfy-icon [name]="link.icon" size="lg" [active]="isActive(link)" />
+        }
+        <span class="text-2xs leading-none font-semibold whitespace-nowrap">{{ link.label }}</span>
+      </a>
+    }
+  </nav>
+}
+
+<ng-template #action let-round>
+  <div class="flex h-full w-[4.5rem] shrink-0 items-center justify-center">
+    <button
+      type="button"
+      class="-mt-[1.375rem] flex size-[3.625rem] shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full satin text-on-brand shadow-[0_14px_30px_-10px_rgb(0_0_0/0.9)] ring-[5px] ring-background transition-[scale] active:scale-press"
+      [attr.aria-label]="round.label"
+      (click)="onAction()"
+    >
+      <shelfy-icon [name]="round.icon" size="xl" />
+    </button>
+  </div>
+</ng-template>

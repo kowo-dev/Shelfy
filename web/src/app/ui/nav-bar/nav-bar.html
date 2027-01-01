@@ -1,0 +1,37 @@
+<header
+  class="top-0 isolate z-60 flex h-16 items-center gap-8 px-(--frame-x) max-lg:gap-6 md:h-(--nav-bar-height)"
+  [class]="overlay() ? 'absolute inset-x-0' : 'relative md:sticky'"
+>
+  <span
+    class="pointer-events-none absolute inset-0 -z-10 bg-bar transition-opacity duration-slow"
+    [class.opacity-0]="!solid()"
+    aria-hidden="true"
+  ></span>
+
+  <a
+    [routerLink]="homePath()"
+    class="flex shrink-0 items-center gap-2.5 font-display text-[1.625rem] font-extrabold tracking-[-0.05em] text-text md:text-[1.8125rem]"
+    ><ng-content select="[navLogo]" />{{ brand() }}</a
+  >
+
+  @if (links().length) {
+    <nav class="flex h-full items-center gap-0.5 max-md:hidden">
+      @for (link of links(); track link.path) {
+        <a
+          [routerLink]="link.path"
+          [queryParams]="link.query ?? null"
+          [attr.aria-current]="activePath() === link.path ? 'page' : null"
+          class="flex h-10 items-center px-3.5 font-display text-[1.0625rem] font-bold tracking-[-0.015em] whitespace-nowrap transition-colors duration-base hover:text-text"
+          [class]="activePath() === link.path ? 'text-text' : 'text-text-muted'"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+  }
+
+  <span class="flex-1"></span>
+
+  <div class="flex shrink-0 items-center gap-2">
+    <ng-content />
+  </div>
+</header>
