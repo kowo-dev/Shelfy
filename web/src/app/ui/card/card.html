@@ -1,0 +1,99 @@
+<div
+  class="relative overflow-hidden bg-surface-3 transition-[box-shadow,scale] duration-base after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-text/10"
+  [class]="pictureClass()"
+>
+  @if (picture(); as url) {
+    <img
+      [src]="url"
+      alt=""
+      loading="lazy"
+      draggable="false"
+      class="size-full object-cover"
+      (error)="picture.set(null)"
+    />
+  } @else {
+    <span class="absolute inset-0 grid place-items-center text-text-subtle">
+      <shelfy-icon [name]="masked() ? 'eyeClosed' : 'noImage'" [size]="row() ? 'md' : 'xl'" />
+    </span>
+  }
+  <span
+    class="absolute inset-0 bg-accent/10 transition-opacity duration-base"
+    [class.opacity-0]="!chosen()"
+  ></span>
+</div>
+
+<div
+  class="flex min-w-0 flex-1 gap-3 transition-opacity duration-base group-focus-within/card:opacity-100 group-hover/card:opacity-100"
+  [class]="(row() ? '' : 'mt-3.5') + (selecting() ? '' : ' [@media(hover:hover)]:opacity-80')"
+>
+  @if (rank(); as place) {
+    <span
+      class="shrink-0 font-display text-[2.125rem] leading-none font-extrabold tracking-tighter tabular-nums"
+      [class.text-brand-ink]="place <= 3"
+      >{{ place }}</span
+    >
+  }
+  <div class="min-w-0 flex-1">
+    <div
+      class="flex h-7 items-center justify-between gap-2.5 heading-item text-[1.0625rem] sm:text-lg"
+    >
+      @if (selecting()) {
+        <button
+          #area
+          type="button"
+          role="checkbox"
+          [class]="areaClass"
+          [attr.aria-checked]="selected()"
+          (click)="toggle()"
+        >
+          {{ heading() }}
+        </button>
+      } @else if (link(); as target) {
+        <a [routerLink]="target" [class]="areaClass" draggable="false">{{ heading() }}</a>
+      } @else if (openable()) {
+        <button type="button" [class]="areaClass" (click)="opened.emit()">{{ heading() }}</button>
+      } @else {
+        <span class="truncate">{{ heading() }}</span>
+      }
+      @if (rating(); as shown) {
+        <shelfy-rating-value [value]="shown.value" [community]="shown.community ?? false" />
+      }
+    </div>
+    @if (description() || !row()) {
+      <p class="h-6 truncate text-base/6 font-medium text-text-muted max-sm:text-sm/6">
+        {{ description() }}
+      </p>
+    }
+    <ng-content select="[cardDetail]" />
+  </div>
+</div>
+
+<shelfy-card-actions
+  [action]="action()"
+  [editLabel]="editLabel()"
+  [page]="page()"
+  [selectable]="!!selectLabel()"
+  [selecting]="selecting()"
+  (acted)="acted.emit()"
+  (edited)="edited.emit()"
+/>
+
+@if (selectLabel(); as label) {
+  <div
+    class="pointer-events-none absolute transition-[scale] duration-base"
+    [class]="overlayClass()"
+  >
+    <button
+      type="button"
+      class="absolute"
+      [class]="row() ? 'inset-0 m-auto' : 'right-2 bottom-2'"
+      [class.touch:hidden]="!chosen()"
+      [shelfyCardButton]="chosen() ? 'chosen' : selecting() ? 'choice' : 'hover'"
+      [inert]="selecting()"
+      [attr.aria-label]="label"
+      (click)="startSelection()"
+    >
+      <shelfy-icon name="check" size="lg" />
+    </button>
+  </div>
+}

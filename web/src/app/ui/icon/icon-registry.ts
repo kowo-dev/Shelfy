@@ -1,38 +1,49 @@
 import {
   solarBellBold,
+  solarBookmarkBold,
   solarCheckCircleBold,
   solarCloseCircleBold,
   solarDangerTriangleBold,
   solarEyeBold,
   solarEyeClosedBold,
+  solarGalleryRemoveBold,
   solarHomeBold,
   solarInfoCircleBold,
   solarLibraryBold,
   solarLogoutBold,
   solarMagniferBold,
   solarNotesBold,
+  solarPenBold,
   solarSettingsBold,
+  solarStarBold,
+  solarTrashBinMinimalisticBold,
   solarUserBold,
   solarUsersGroupRoundedBold,
 } from '@ng-icons/solar-icons/bold';
 import {
   solarBellLinear,
+  solarBookmarkLinear,
   solarCheckCircleLinear,
   solarCloseCircleLinear,
   solarDangerTriangleLinear,
   solarEyeClosedLinear,
   solarEyeLinear,
+  solarGalleryRemoveLinear,
   solarHomeLinear,
   solarInfoCircleLinear,
   solarLibraryLinear,
   solarLogoutLinear,
   solarMagniferLinear,
   solarNotesLinear,
+  solarPenLinear,
   solarSettingsLinear,
+  solarStarLinear,
+  solarTrashBinMinimalisticLinear,
+  solarUnreadLinear,
   solarUserLinear,
   solarUsersGroupRoundedLinear,
 } from '@ng-icons/solar-icons/linear';
-import { shelfyCross } from './custom-icons';
+import { shelfyCross, shelfyPersonStar } from './custom-icons';
 
 interface IconDef {
   outline: string;
@@ -55,6 +66,13 @@ const ICON_REGISTRY = {
   info: { outline: solarInfoCircleLinear, active: solarInfoCircleBold },
   eye: { outline: solarEyeLinear, active: solarEyeBold },
   eyeClosed: { outline: solarEyeClosedLinear, active: solarEyeClosedBold },
+  noImage: { outline: solarGalleryRemoveLinear, active: solarGalleryRemoveBold },
+  star: { outline: solarStarLinear, active: solarStarBold },
+  community: { outline: shelfyPersonStar },
+  bookmark: { outline: solarBookmarkLinear, active: solarBookmarkBold },
+  edit: { outline: solarPenLinear, active: solarPenBold },
+  trash: { outline: solarTrashBinMinimalisticLinear, active: solarTrashBinMinimalisticBold },
+  check: { outline: solarUnreadLinear },
   close: { outline: shelfyCross },
 } satisfies Record<string, IconDef>;
 

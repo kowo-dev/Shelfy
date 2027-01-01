@@ -17,7 +17,11 @@
     "labels": {
       "accountMenu": "Account menu",
       "breadcrumb": "Breadcrumb",
-      "loading": "Loading"
+      "communityRating": "Community rating: {rating} out of {max}",
+      "hiddenContent": "Hidden content",
+      "loading": "Loading",
+      "noRating": "No rating",
+      "rating": "{rating} out of {max}"
     },
     "fields": {
       "required": "This field is required.",

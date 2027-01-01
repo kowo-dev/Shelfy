@@ -1,0 +1,67 @@
+@if (action(); as button) {
+  @if (button.type !== 'add') {
+    <button
+      type="button"
+      class="touch:hidden"
+      [class]="row() ? '' : 'absolute top-2 right-2'"
+      [shelfyCardButton]="state()"
+      [attr.aria-label]="button.label"
+      (click)="acted.emit()"
+    >
+      <shelfy-icon name="trash" size="lg" [active]="true" />
+    </button>
+  }
+}
+
+<div class="flex gap-1.5 empty:hidden" [class]="cornerClass()">
+  @if (action(); as button) {
+    @if (button.type === 'add') {
+      <button
+        type="button"
+        [shelfyCardButton]="state()"
+        [attr.aria-label]="button.label"
+        (click)="acted.emit()"
+      >
+        <shelfy-icon name="bookmark" size="lg" />
+      </button>
+    }
+  }
+  @if (editLabel(); as label) {
+    <button
+      type="button"
+      [shelfyCardButton]="added() && !selecting() ? 'pinned' : state()"
+      [attr.aria-label]="label"
+      (click)="edited.emit()"
+    >
+      @if (added()) {
+        <shelfy-icon
+          class="col-start-1 row-start-1 text-brand-ink transition-opacity duration-base group-has-focus-visible/card:opacity-0 pointer-fine:group-hover/card:opacity-0"
+          name="bookmark"
+          size="lg"
+          [active]="true"
+        />
+      }
+      <shelfy-icon
+        class="col-start-1 row-start-1 transition-opacity duration-base"
+        [class]="
+          added()
+            ? 'opacity-0 group-has-focus-visible/card:opacity-100 pointer-fine:group-hover/card:opacity-100'
+            : ''
+        "
+        name="edit"
+        size="lg"
+      />
+    </button>
+  }
+  @if (page(); as target) {
+    <a
+      class="touch:hidden"
+      draggable="false"
+      [routerLink]="target.link"
+      [shelfyCardButton]="state()"
+      [attr.aria-label]="target.label"
+    >
+      <shelfy-icon name="eye" size="lg" />
+    </a>
+  }
+</div>
