@@ -7,7 +7,8 @@
       "cancel": "Cancel",
       "confirm": "Confirm",
       "close": "Close",
-      "dismissNotification": "Dismiss notification"
+      "dismissNotification": "Dismiss notification",
+      "showPassword": "Show password"
     },
     "confirmation": {
       "title": "Are you sure ?"
@@ -16,6 +17,11 @@
       "accountMenu": "Account menu",
       "breadcrumb": "Breadcrumb",
       "loading": "Loading"
+    },
+    "fields": {
+      "required": "This field is required.",
+      "invalidEmail": "Invalid email address.",
+      "invalid": "Invalid value."
     },
     "errors": {
       "unexpected": "An unexpected error occurred. Please try again.",

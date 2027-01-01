@@ -3,6 +3,8 @@ import {
   solarCheckCircleBold,
   solarCloseCircleBold,
   solarDangerTriangleBold,
+  solarEyeBold,
+  solarEyeClosedBold,
   solarHomeBold,
   solarInfoCircleBold,
   solarLibraryBold,
@@ -18,6 +20,8 @@ import {
   solarCheckCircleLinear,
   solarCloseCircleLinear,
   solarDangerTriangleLinear,
+  solarEyeLinear,
+  solarEyeClosedLinear,
   solarHomeLinear,
   solarInfoCircleLinear,
   solarLibraryLinear,
@@ -49,6 +53,8 @@ const ICON_REGISTRY = {
   errorCircle: { outline: solarCloseCircleLinear, active: solarCloseCircleBold },
   warningTriangle: { outline: solarDangerTriangleLinear, active: solarDangerTriangleBold },
   info: { outline: solarInfoCircleLinear, active: solarInfoCircleBold },
+  eye: { outline: solarEyeLinear, active: solarEyeBold },
+  eyeClosed: { outline: solarEyeClosedLinear, active: solarEyeClosedBold },
   close: { outline: shelfyCross },
 } satisfies Record<string, IconDef>;
 
