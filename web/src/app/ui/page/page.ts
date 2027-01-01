@@ -7,7 +7,7 @@ import { removeQuery } from '@util/url';
   selector: '[shelfyPage]',
   host: {
     class:
-      'relative block min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable] px-gutter py-10 max-md:pb-(--bottom-nav-clearance)',
+      'relative block min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto scrollbar-gutter-stable px-gutter py-10 max-md:pb-(--bottom-nav-clearance)',
   },
 })
 export class Page {

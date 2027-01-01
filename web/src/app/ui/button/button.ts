@@ -14,7 +14,7 @@ export interface ButtonClassOptions {
 }
 
 const BUTTON_BASE =
-  'duration-base active:duration-fast inline-flex cursor-pointer items-center justify-center gap-2 leading-none font-medium whitespace-nowrap select-none transition-[color,background-color,opacity,filter,box-shadow,scale,translate] active:scale-press disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 aria-busy:cursor-progress [&_*]:pointer-events-none [&_shelfy-icon]:self-center';
+  'duration-base active:duration-fast inline-flex cursor-pointer items-center justify-center gap-2 leading-none font-medium whitespace-nowrap select-none transition-[color,background-color,opacity,filter,box-shadow,scale,translate] active:scale-press disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 aria-busy:cursor-progress **:pointer-events-none [&_shelfy-icon]:self-center';
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary: 'satin raise font-semibold text-on-brand',

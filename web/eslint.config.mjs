@@ -3,6 +3,7 @@ import eslint from '@eslint/js';
 import angular from 'angular-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
+import tailwind from 'eslint-plugin-better-tailwindcss';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tseslint from 'typescript-eslint';
 
@@ -67,6 +68,17 @@ const layers = {
 
 const TEXT_ATTRIBUTES =
   '/^(brand|heading|label|title|description|placeholder|alt|hint|.*Label|aria-label|aria-description)$/';
+
+const CLASS_CONSTANTS = {
+  kind: 'variable',
+  name: '^[A-Z][A-Z_]*$',
+  match: [{ type: 'strings' }, { type: 'objectValues' }],
+};
+const HOST_CLASSES = {
+  kind: 'callee',
+  name: '^(Component|Directive)$',
+  match: [{ type: 'objectValues', path: '^host\\.class$' }],
+};
 
 export default defineConfig(
   globalIgnores(['dist', 'coverage', '.angular']),
@@ -154,6 +166,17 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    files: ['src/app/**/*.{ts,html}'],
+    plugins: { 'better-tailwindcss': tailwind },
+    settings: {
+      'better-tailwindcss': {
+        entryPoint: 'src/styles.css',
+        selectors: { extends: [CLASS_CONSTANTS, HOST_CLASSES] },
+      },
+    },
+    rules: { 'better-tailwindcss/enforce-canonical-classes': ['error', { collapse: false }] },
   },
   prettier,
 );

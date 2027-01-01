@@ -7,14 +7,14 @@ import { Breadcrumb, type Crumb } from '../breadcrumb/breadcrumb';
   host: { class: 'relative isolate block pb-8 md:pb-10' },
   template: `
     <div
-      class="pointer-events-none absolute inset-x-[calc(var(--gutter-x,var(--frame-x))*-1)] -top-[calc(var(--nav-bar-height)+2.5rem)] bottom-0 -z-10 overflow-hidden mask-b-from-35%"
+      class="pointer-events-none absolute -inset-x-(--gutter-x,var(--frame-x)) -top-[calc(var(--nav-bar-height)+2.5rem)] bottom-0 -z-10 overflow-hidden mask-b-from-35%"
       aria-hidden="true"
     >
       @if (imageUrl(); as url) {
         <img
           [src]="url"
           alt=""
-          class="absolute -inset-[12%] size-[124%] max-w-none object-cover opacity-35 blur-[80px] saturate-[1.35]"
+          class="absolute inset-[-12%] size-[124%] max-w-none object-cover opacity-35 blur-[80px] saturate-[1.35]"
           draggable="false"
         />
       } @else {
