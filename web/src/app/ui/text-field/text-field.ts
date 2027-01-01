@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { FormValueControl, ValidationError } from '@angular/forms/signals';
-import { type TranslationKey, TranslatePipe } from '@i18n';
+import { TranslatePipe, type TranslationKey } from '@i18n';
 import { Icon } from '../icon/icon';
 
 const ERROR_TEXTS: Record<string, TranslationKey> = {

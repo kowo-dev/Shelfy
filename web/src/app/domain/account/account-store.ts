@@ -1,8 +1,8 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { RELOAD_PAGE } from '@core/session/reload-page';
 import { Session } from '@core/session/session';
-import { AccountApi } from './account-api';
 import type { Account, Credentials } from './account.model';
+import { AccountApi } from './account-api';
 
 @Service()
 export class AccountStore {

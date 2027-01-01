@@ -1,9 +1,9 @@
 import path from 'node:path';
-
 import eslint from '@eslint/js';
 import angular from 'angular-eslint';
-import prettier from 'eslint-config-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import prettier from 'eslint-config-prettier';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tseslint from 'typescript-eslint';
 
 const APP = path.join(import.meta.dirname, 'src/app');
@@ -70,6 +70,16 @@ const TEXT_ATTRIBUTES =
 
 export default defineConfig(
   globalIgnores(['dist', 'coverage', '.angular']),
+  {
+    files: ['**/*.{ts,mjs}'],
+    plugins: { 'simple-import-sort': simpleImportSort },
+    rules: {
+      'simple-import-sort/imports': [
+        'error',
+        { groups: [['^\\u0000', '^node:', '^@?\\w', '^', '^\\.']] },
+      ],
+    },
+  },
   {
     files: ['**/*.ts'],
     extends: [

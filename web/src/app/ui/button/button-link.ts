@@ -1,5 +1,5 @@
-import { Directive, computed, input } from '@angular/core';
-import { type ButtonSize, type ButtonVariant, buttonClasses } from './button';
+import { computed, Directive, input } from '@angular/core';
+import { buttonClasses, type ButtonSize, type ButtonVariant } from './button';
 
 @Directive({
   selector: 'a[shelfyButtonLink]',

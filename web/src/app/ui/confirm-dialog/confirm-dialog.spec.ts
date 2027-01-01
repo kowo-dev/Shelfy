@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { ConfirmService } from './confirm-service';
 import { ConfirmDialog } from './confirm-dialog';
+import { ConfirmService } from './confirm-service';
 
 describe('ConfirmDialog', () => {
   beforeEach(() => {

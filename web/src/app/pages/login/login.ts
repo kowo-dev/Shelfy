@@ -3,7 +3,7 @@ import { email, form, FormField, FormRoot, required } from '@angular/forms/signa
 import { Router } from '@angular/router';
 import { errorMessage } from '@core/api/error-message';
 import { AccountStore } from '@domain/account';
-import { type TranslationKey, TranslatePipe } from '@i18n';
+import { TranslatePipe, type TranslationKey } from '@i18n';
 import { Button } from '@ui/button/button';
 import { Icon } from '@ui/icon/icon';
 import { TextField } from '@ui/text-field/text-field';

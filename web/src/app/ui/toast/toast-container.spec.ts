@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { type Toast, ToastService } from './toast-service';
 import { ToastContainer } from './toast-container';
+import { type Toast, ToastService } from './toast-service';
 
 describe('ToastContainer', () => {
   let toasts: ReturnType<typeof signal<Toast[]>>;

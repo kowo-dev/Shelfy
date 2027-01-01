@@ -1,9 +1,9 @@
 import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
 import { TranslatePipe } from '@i18n';
 import { nextFocusIndex } from '@util/keyboard-navigation';
+import { filter } from 'rxjs';
 import { Avatar } from '../avatar/avatar';
 
 export interface AccountUser {

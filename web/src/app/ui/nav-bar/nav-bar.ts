@@ -1,8 +1,8 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { filter, map } from 'rxjs';
 import { mediaQuerySignal } from '@util/media-query';
+import { filter, map } from 'rxjs';
 import { isLinkActive, type NavLink } from './nav-link';
 
 @Component({

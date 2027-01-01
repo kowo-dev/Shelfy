@@ -9,8 +9,8 @@ import {
   Router,
   RouterLink,
 } from '@angular/router';
-import { filter } from 'rxjs';
 import { scrollBehavior } from '@util/scroll';
+import { filter } from 'rxjs';
 import { Icon, type IconName } from '../icon/icon';
 import { isLinkActive, type NavLink } from '../nav-bar/nav-link';
 

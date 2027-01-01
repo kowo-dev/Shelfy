@@ -1,6 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-
 import { Spinner } from './spinner';
 
 describe('Spinner', () => {

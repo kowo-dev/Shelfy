@@ -1,4 +1,4 @@
-import { DestroyRef, inject, signal, type Signal } from '@angular/core';
+import { DestroyRef, inject, type Signal, signal } from '@angular/core';
 
 export function mediaQuerySignal(query: string): Signal<boolean> {
   const list = globalThis.matchMedia?.(query);

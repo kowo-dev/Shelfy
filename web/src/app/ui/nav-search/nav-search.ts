@@ -1,6 +1,6 @@
 import { Component, output } from '@angular/core';
-import { hasOpenLayer } from '../shared/layers';
 import { Icon } from '../icon/icon';
+import { hasOpenLayer } from '../shared/layers';
 
 @Component({
   selector: 'shelfy-nav-search',
