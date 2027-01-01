@@ -1,0 +1,33 @@
+<form [formRoot]="form" class="mx-auto flex w-full max-w-105 animate-rise-in flex-col gap-5">
+  <div class="mb-3">
+    <h1 class="heading-page">{{ 'pages.login.title' | translate }}</h1>
+    <p class="mt-3 text-base text-text-muted">{{ 'pages.login.description' | translate }}</p>
+  </div>
+
+  @if (failure(); as message) {
+    <p
+      role="alert"
+      class="flex items-start gap-2 rounded-lg bg-danger-soft px-4 py-3 text-sm text-danger-fg"
+    >
+      <shelfy-icon name="errorCircle" size="sm" class="mt-0.5 shrink-0" />
+      <span>{{ message | translate }}</span>
+    </p>
+  }
+
+  <shelfy-text-field
+    type="email"
+    autocomplete="username"
+    [label]="'pages.login.email' | translate"
+    [formField]="form.email"
+  />
+  <shelfy-text-field
+    type="password"
+    autocomplete="current-password"
+    [label]="'pages.login.password' | translate"
+    [formField]="form.password"
+  />
+
+  <shelfy-button type="submit" variant="primary" [block]="true" [loading]="form().submitting()">
+    {{ 'pages.login.submit' | translate }}
+  </shelfy-button>
+</form>

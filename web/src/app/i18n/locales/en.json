@@ -8,6 +8,7 @@
       "confirm": "Confirm",
       "close": "Close",
       "dismissNotification": "Dismiss notification",
+      "retry": "Retry",
       "showPassword": "Show password"
     },
     "confirmation": {
@@ -49,6 +50,9 @@
         "title": "Sign out ?",
         "message": "You will need to sign in again to access your account."
       }
+    },
+    "session": {
+      "expired": "Your session has expired. Please sign in again."
     }
   },
   "pages": {
@@ -60,6 +64,13 @@
       "title": "Page not found",
       "description": "This page does not exist or has moved.",
       "backHome": "Back to home"
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back. Pick up right where you left off.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in"
     }
   }
 }

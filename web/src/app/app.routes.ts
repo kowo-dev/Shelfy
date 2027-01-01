@@ -1,5 +1,6 @@
 import type { Routes } from '@angular/router';
 import type { TranslationKey } from '@i18n';
+import { guestOnly } from '@pages/login/guest-only';
 import { Shell } from '@shell/shell';
 
 export const routes: Routes = [
@@ -11,6 +12,12 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         loadComponent: () => import('@pages/home/home').then((m) => m.Home),
+      },
+      {
+        path: 'auth/login',
+        title: 'pages.login.title' satisfies TranslationKey,
+        canActivate: [guestOnly],
+        loadComponent: () => import('@pages/login/login').then((m) => m.Login),
       },
       {
         path: '**',

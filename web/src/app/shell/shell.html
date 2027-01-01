@@ -18,9 +18,9 @@
         </button>
       </shelfy-account-menu>
     } @else {
-      <shelfy-button size="sm" variant="primary" (click)="signIn()">
-        {{ 'shell.account.signIn' | translate }}
-      </shelfy-button>
+      <a shelfyButtonLink size="sm" variant="primary" routerLink="/auth/login">{{
+        'shell.account.signIn' | translate
+      }}</a>
     }
   </shelfy-nav-bar>
   <main
