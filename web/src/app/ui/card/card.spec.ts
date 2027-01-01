@@ -153,21 +153,15 @@ describe('Card', () => {
     expect(opened).toBe(0);
   });
 
-  it('starts a selection with a long press, not with a scroll', () => {
+  it('starts a selection with a long press', () => {
     vi.useFakeTimers();
     const { fixture, element } = create();
     fixture.componentRef.setInput('selectLabel', 'Select Title');
     fixture.detectChanges();
-    const touch = (type: string, clientY: number) => {
-      const event = new MouseEvent(type, { clientY, bubbles: true });
-      element.dispatchEvent(Object.assign(event, { pointerType: 'touch' }));
-    };
-    touch('pointerdown', 0);
-    touch('pointermove', 40);
-    vi.advanceTimersByTime(600);
-    expect(fixture.componentInstance.selected()).toBe(false);
-
-    touch('pointerdown', 0);
+    const event = new MouseEvent('pointerdown', { bubbles: true });
+    element
+      .querySelector('shelfy-icon')
+      ?.dispatchEvent(Object.assign(event, { pointerType: 'touch' }));
     vi.advanceTimersByTime(600);
     expect(fixture.componentInstance.selected()).toBe(true);
     vi.useRealTimers();

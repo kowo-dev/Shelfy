@@ -2,7 +2,6 @@ import {
   afterNextRender,
   Component,
   computed,
-  DestroyRef,
   type ElementRef,
   inject,
   Injector,
@@ -14,6 +13,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../icon/icon';
+import { LongPress } from '../long-press/long-press';
 import { RatingValue } from '../rating-value/rating-value';
 import { type CardAction, CardActions, type CardPage } from './card-actions';
 import { CardButton } from './card-button';
@@ -24,19 +24,12 @@ export interface CardRating {
   community?: boolean;
 }
 
-const LONG_PRESS_MS = 450;
-
 @Component({
   selector: 'shelfy-card',
-  imports: [CardActions, CardButton, Icon, RatingValue, RouterLink],
+  imports: [CardActions, CardButton, Icon, LongPress, RatingValue, RouterLink],
   host: {
     class: 'group/card relative min-w-0',
     '[class]': 'hostClass()',
-    '(pointerdown)': 'startPress($event)',
-    '(pointerup)': 'stopPress()',
-    '(pointercancel)': 'stopPress()',
-    '(pointermove)': 'movePress($event)',
-    '(contextmenu)': 'onContextMenu($event)',
   },
   templateUrl: './card.html',
 })
@@ -70,10 +63,9 @@ export class Card {
   protected readonly areaClass =
     'cursor-pointer truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg after:outline-offset-4 after:outline-brand-ink focus-visible:after:outline-2';
   protected readonly hostClass = computed(() => {
-    const press = this.selectLabel() ? ' touch:select-none touch:[-webkit-touch-callout:none]' : '';
-    if (!this.row()) return 'block' + press;
+    if (!this.row()) return 'block';
     const on = this.chosen() ? 'bg-fill' : 'hover:bg-fill-subtle';
-    return `flex items-center gap-4 rounded-2xl p-2 transition-colors ${on}${press}`;
+    return `flex items-center gap-4 rounded-2xl p-2 transition-colors ${on}`;
   });
   protected readonly pictureClass = computed(() => {
     const ring = this.chosen() ? ' ring-2 ring-accent' : this.row() ? '' : ' ring-0';
@@ -85,17 +77,9 @@ export class Card {
   protected readonly picture = linkedSignal(() => (this.masked() ? null : this.imageUrl()));
 
   private readonly area = viewChild<ElementRef<HTMLElement>>('area');
-  private timer: ReturnType<typeof setTimeout> | null = null;
-  private origin = { x: 0, y: 0 };
-  private held = false;
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => this.stopPress());
-  }
 
   protected toggle(): void {
-    if (this.held) this.held = false;
-    else this.selected.update((on) => !on);
+    this.selected.set(!this.chosen());
   }
 
   protected startSelection(): void {
@@ -103,32 +87,5 @@ export class Card {
     afterNextRender(() => this.area()?.nativeElement.focus({ preventScroll: true }), {
       injector: this.injector,
     });
-  }
-
-  protected startPress(event: PointerEvent): void {
-    this.held = false;
-    if (!this.selectLabel() || this.selecting() || event.pointerType === 'mouse') return;
-    this.stopPress();
-    this.origin = { x: event.clientX, y: event.clientY };
-    this.timer = setTimeout(() => {
-      this.held = true;
-      navigator.vibrate?.(8);
-      this.selected.set(true);
-    }, LONG_PRESS_MS);
-  }
-
-  protected movePress(event: PointerEvent): void {
-    const { x, y } = this.origin;
-    if (Math.hypot(event.clientX - x, event.clientY - y) > 8) this.stopPress();
-  }
-
-  protected stopPress(): void {
-    if (this.timer) clearTimeout(this.timer);
-    this.timer = null;
-  }
-
-  protected onContextMenu(event: Event): void {
-    if (this.selectLabel() && (event as PointerEvent).pointerType !== 'mouse')
-      event.preventDefault();
   }
 }
