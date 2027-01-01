@@ -32,7 +32,7 @@ const REFUSED = [
   ['a higher layer, as a type', 'ui/a.ts', "export type B = import('@shell/shell').Shell;\n"],
   ['a higher layer, re-exported', 'ui/a.ts', "export { a } from '@domain/library';\n"],
   ['a higher layer, all re-exported', 'ui/a.ts', "export * from '@domain/library';\n"],
-  ['a lower layer, relative', 'ui/page/page.ts', from('../../util/path-of')],
+  ['a lower layer, relative', 'ui/page/page.ts', from('../../util/url')],
   ['another page', 'pages/media/media.ts', from('@pages/home/home')],
   ['another page, relative', 'pages/media/media.ts', from('../home/home')],
   ['a later domain', 'domain/catalog/a.ts', from('@domain/library')],
