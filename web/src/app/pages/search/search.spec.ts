@@ -10,8 +10,21 @@ import { Search } from './search';
 describe('Search', () => {
   let server: HttpTestingController;
   let harness: RouterTestingHarness;
+  let reachBottom: (() => void) | null;
 
   beforeEach(() => {
+    reachBottom = null;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        readonly observe = vi.fn();
+        readonly disconnect = () => (reachBottom = null);
+
+        constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+          reachBottom = () => callback([{ isIntersecting: true }]);
+        }
+      },
+    );
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'search', component: Search }], withComponentInputBinding()),
@@ -22,7 +35,10 @@ describe('Search', () => {
     server = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => server.verify());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    server.verify();
+  });
 
   async function open(url: string) {
     harness = await RouterTestingHarness.create(url);
@@ -111,7 +127,11 @@ describe('Search', () => {
   });
 
   const field = () => find('input[type=search]') as HTMLInputElement;
-  const chosenType = () => (find('input[type=radio]:checked') as HTMLInputElement | null)?.value;
+  const chosenType = () => textOf('[role=tab][aria-selected=true]');
+  const tab = (label: string) =>
+    Array.from(
+      harness.routeNativeElement?.querySelectorAll<HTMLButtonElement>('[role=tab]') ?? [],
+    ).find((button) => button.textContent.trim() === label);
   const address = () => TestBed.inject(Router).url;
 
   function type(text: string) {
@@ -123,7 +143,7 @@ describe('Search', () => {
     await open('/search?query=zelda&type=game');
     await answer({});
     expect(field().value).toBe('zelda');
-    expect(chosenType()).toBe('game');
+    expect(chosenType()).toBe('Games');
   });
 
   it('puts the cursor in the field only when nothing is typed', async () => {
@@ -145,6 +165,7 @@ describe('Search', () => {
     for (const text of ['z', 'zel', 'zelda']) type(text);
     expect(address()).toBe('/search?type=game');
     await vi.waitFor(() => expect(address()).toBe('/search?type=game&query=zelda'));
+    TestBed.tick();
     await answer({ results: [game('1', 'Ocarina of Time')] });
     expect(cards()).toHaveLength(1);
   });
@@ -162,10 +183,11 @@ describe('Search', () => {
   it('searches at once when the type changes, and keeps the text', async () => {
     await open('/search?query=zelda&type=game');
     await answer({});
-    (find('input[value=manga]') as HTMLInputElement).click();
+    tab('Manga')?.click();
     await vi.waitFor(() => expect(address()).toBe('/search?query=zelda&type=manga'), {
       timeout: 200,
     });
+    TestBed.tick();
     expect(sent().request.params.get('type')).toBe('manga');
   });
 
@@ -201,6 +223,98 @@ describe('Search', () => {
   ])('explains the error %i', async (status, message) => {
     await open('/search?query=zelda');
     await fail(status);
-    expect(textOf('shelfy-empty-state')).toBe(message);
+    expect(textOf('shelfy-empty-state h2')).toBe(message);
+  });
+
+  async function scrollDown() {
+    reachBottom?.();
+    await harness.fixture.whenStable();
+  }
+
+  async function retry() {
+    (find('shelfy-empty-state button') as HTMLButtonElement).click();
+    await harness.fixture.whenStable();
+  }
+
+  it('loads the rest on the way down, until the last page', async () => {
+    await open('/search?query=zelda&type=game');
+    await answer({ results: [game('1', 'Ocarina of Time')], hasMore: true });
+
+    await scrollDown();
+    expect(find('shelfy-spinner')).not.toBeNull();
+    expect(cards()).toHaveLength(1);
+    const next = sent();
+    expect(next.request.params.get('page')).toBe('2');
+    next.flush({
+      results: [game('1', 'Ocarina of Time'), game('2', 'Echoes of Wisdom')],
+      hasMore: false,
+      unavailableProviders: [],
+    });
+    await harness.fixture.whenStable();
+
+    expect(cards()).toEqual([
+      expect.stringContaining('Ocarina of Time'),
+      expect.stringContaining('Echoes of Wisdom'),
+    ]);
+    expect(find('shelfy-spinner')).toBeNull();
+    expect(reachBottom).toBeNull();
+  });
+
+  it('watches the bottom again after each page', async () => {
+    await open('/search?query=zelda');
+    await answer({ results: [game('1', 'Ocarina of Time')], hasMore: true });
+    await scrollDown();
+    await answer({ results: [game('2', 'Echoes of Wisdom')], hasMore: true });
+    await scrollDown();
+    expect(sent().request.params.get('page')).toBe('3');
+  });
+
+  it('keeps the results when the rest fails, and retries only the missing page', async () => {
+    await open('/search?query=zelda');
+    await answer({ results: [game('1', 'Ocarina of Time')], hasMore: true });
+    await scrollDown();
+    await fail(500);
+    expect(cards()).toHaveLength(1);
+    expect(textOf('shelfy-empty-state h2')).toBe('An unexpected error occurred. Please try again.');
+    expect(reachBottom).toBeNull();
+
+    await retry();
+    const again = sent();
+    expect(again.request.params.get('page')).toBe('2');
+    again.flush({
+      results: [game('2', 'Echoes of Wisdom')],
+      hasMore: false,
+      unavailableProviders: [],
+    });
+    await harness.fixture.whenStable();
+    expect(cards()).toHaveLength(2);
+    expect(find('shelfy-empty-state')).toBeNull();
+  });
+
+  it('retries after an outage', async () => {
+    await open('/search?query=zelda');
+    await answer({ unavailableProviders: ['tmdb'] });
+    await retry();
+    await answer({ results: [game('1', 'Ocarina of Time')] });
+    expect(cards()).toHaveLength(1);
+  });
+
+  it('drops the rest of the previous search', async () => {
+    await open('/search?query=zelda&type=manga');
+    await answer({ results: [game('1', 'Ocarina of Time')], hasMore: true });
+    await scrollDown();
+    const old = sent();
+    await goTo('/search?query=zelda&type=game');
+    expect(old.cancelled).toBe(true);
+    expect(cards()).toEqual([]);
+    await answer({ results: [game('2', 'Echoes of Wisdom')] });
+    expect(cards()).toEqual([expect.stringContaining('Echoes of Wisdom')]);
+  });
+
+  it('cancels the search when the page is left', async () => {
+    await open('/search?query=zelda');
+    const pending = sent();
+    harness.fixture.destroy();
+    expect(pending.cancelled).toBe(true);
   });
 });

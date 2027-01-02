@@ -1,0 +1,26 @@
+<div
+  #strip
+  role="tablist"
+  class="relative scrollbar-none flex items-baseline gap-[clamp(18px,2.2vw,32px)] overflow-x-auto py-1"
+  [attr.aria-label]="label()"
+  [style.mask-image]="fade()"
+  (scroll)="updateFade()"
+>
+  @for (tab of tabs(); track tab.id; let index = $index) {
+    @let active = index === current();
+    <button
+      #tabButton
+      type="button"
+      role="tab"
+      class="relative shrink-0 cursor-pointer rounded-xs py-1 font-display text-[clamp(1.25rem,1.8vw,1.625rem)] font-bold tracking-[-0.035em] whitespace-nowrap transition-colors duration-fast focus-visible:-outline-offset-2"
+      [class]="active ? 'text-text' : 'text-text-subtle hover:text-text-muted'"
+      [attr.aria-controls]="panelId()"
+      [attr.aria-selected]="active"
+      [attr.tabindex]="active ? 0 : -1"
+      (keydown)="onKeydown($event, index)"
+      (click)="value.set(tab.id)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>

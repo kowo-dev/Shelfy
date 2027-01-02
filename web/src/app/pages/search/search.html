@@ -9,37 +9,27 @@
   "
 />
 
-<div class="mb-8 flex flex-wrap items-center gap-3">
-  <shelfy-searchbar
-    class="w-full lg:w-auto lg:flex-1"
-    [label]="'pages.search.field' | translate"
-    [focused]="!searched"
-    [value]="searched || ''"
-    (valueChange)="onQueryTyped($event)"
-  />
-  <shelfy-segmented
-    [label]="'pages.search.type' | translate"
-    [options]="searchTypes()"
-    [value]="type()"
-    (valueChange)="changeType($event)"
-  />
-</div>
+<shelfy-searchbar
+  class="mb-6 lg:max-w-2xl"
+  [label]="'pages.search.field' | translate"
+  [focused]="!searched"
+  [value]="searched || ''"
+  (valueChange)="onQueryTyped($event)"
+/>
 
-@if (search.isLoading()) {
-  <shelfy-spinner class="flex justify-center py-16" size="lg" />
-} @else if (search.error()) {
-  <shelfy-empty-state [heading]="errorMessage(search.error()) | translate" />
-} @else if (search.hasValue()) {
-  @if (search.value().unavailableProviders.length) {
-    <shelfy-empty-state
-      [heading]="'pages.search.unavailable.title' | translate"
-      [description]="'pages.search.unavailable.description' | translate"
-    />
-  } @else if (!search.value().items.length && searched) {
-    <shelfy-empty-state [heading]="'pages.search.noResults' | translate: { query: searched }" />
-  } @else {
+<shelfy-tabs
+  class="mb-6"
+  panelId="search-results"
+  [label]="'pages.search.type' | translate"
+  [tabs]="searchTypes()"
+  [value]="type()"
+  (valueChange)="changeType($event)"
+/>
+
+<div id="search-results" role="tabpanel" class="relative" [attr.aria-label]="typeLabel()">
+  @if (results.items().length) {
     <ul shelfyCardGrid="md">
-      @for (media of search.value().items; track media) {
+      @for (media of results.items(); track media) {
         <li class="min-w-0">
           <shelfy-media-card
             [media]="media"
@@ -50,4 +40,37 @@
       }
     </ul>
   }
-}
+
+  @switch (results.status()) {
+    @case ('loadingFirstPage') {
+      <shelfy-spinner class="flex justify-center py-16" size="lg" />
+    }
+    @case ('loadingNextPage') {
+      <shelfy-spinner class="flex h-20 items-center justify-center" size="lg" />
+    }
+    @case ('failed') {
+      <shelfy-empty-state
+        [heading]="failure() | translate"
+        [description]="unavailable() ? ('pages.search.unavailable.description' | translate) : null"
+      >
+        <shelfy-button (click)="results.retryFailedPage()">
+          {{ 'common.actions.retry' | translate }}
+        </shelfy-button>
+      </shelfy-empty-state>
+    }
+    @case ('ready') {
+      @if (results.hasNextPage()) {
+        <div class="h-20">
+          <div
+            class="pointer-events-none absolute bottom-0 h-[150vh] w-px"
+            (shelfyReveal)="results.loadNextPage()"
+          ></div>
+        </div>
+      } @else if (!results.items().length) {
+        <shelfy-empty-state
+          [heading]="'pages.search.noResults' | translate: { query: searched || '' }"
+        />
+      }
+    }
+  }
+</div>
