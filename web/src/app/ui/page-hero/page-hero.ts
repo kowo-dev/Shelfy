@@ -1,28 +1,13 @@
 import { Component, input } from '@angular/core';
+import { Backdrop } from '../backdrop/backdrop';
 import { Breadcrumb, type Crumb } from '../breadcrumb/breadcrumb';
 
 @Component({
   selector: 'shelfy-page-hero',
-  imports: [Breadcrumb],
+  imports: [Backdrop, Breadcrumb],
   host: { class: 'relative isolate block pb-8 md:pb-10' },
   template: `
-    <div
-      class="pointer-events-none absolute -inset-x-(--gutter-x,var(--frame-x)) -top-[calc(var(--nav-bar-height)+2.5rem)] bottom-0 -z-10 overflow-hidden mask-b-from-35%"
-      aria-hidden="true"
-    >
-      @if (imageUrl(); as url) {
-        <img
-          [src]="url"
-          alt=""
-          class="absolute inset-[-12%] size-[124%] max-w-none object-cover opacity-35 blur-[80px] saturate-[1.35]"
-          draggable="false"
-        />
-      } @else {
-        <span
-          class="absolute inset-0 bg-[radial-gradient(60%_90%_at_10%_0%,color-mix(in_srgb,var(--color-brand)_16%,transparent),transparent_72%)]"
-        ></span>
-      }
-    </div>
+    <shelfy-backdrop [imageUrl]="imageUrl()" />
 
     <header class="flex animate-rise-in flex-col gap-6 md:flex-row md:items-center md:gap-14">
       <div

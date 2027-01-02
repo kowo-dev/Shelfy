@@ -97,6 +97,31 @@
         "title": "This search is unavailable right now.",
         "description": "Please try again later."
       }
+    },
+    "media": {
+      "types": {
+        "movie": "Movie",
+        "game": "Game"
+      },
+      "director": "By {name}",
+      "trailer": "Trailer",
+      "adult": "18+",
+      "runtime": {
+        "hoursAndMinutes": "{hours}h {minutes}m",
+        "hours": "{hours}h",
+        "minutes": "{minutes}m"
+      },
+      "overview": "Overview",
+      "information": "Information",
+      "facts": {
+        "releaseDate": "Release date",
+        "originalTitle": "Original title",
+        "studios": "Studios",
+        "developers": "Developers",
+        "publishers": "Publishers",
+        "platforms": "Platforms",
+        "gameModes": "Game modes"
+      }
     }
   }
 }

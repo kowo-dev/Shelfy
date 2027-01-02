@@ -11,6 +11,6 @@ import { PageTitle } from './page-title';
 export function provideI18n(): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideAppInitializer(() => inject(LanguageService).restore()),
-    { provide: TitleStrategy, useClass: PageTitle },
+    { provide: TitleStrategy, useExisting: PageTitle },
   ]);
 }

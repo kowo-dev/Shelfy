@@ -33,6 +33,7 @@
         <li class="min-w-0">
           <shelfy-media-card
             [media]="media"
+            [link]="media.title ? mediaPageLink(media.reference) : null"
             [description]="media.year?.toString() ?? ''"
             [masked]="!media.title"
           />

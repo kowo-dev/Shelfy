@@ -226,6 +226,23 @@ describe('Search', () => {
     expect(textOf('shelfy-empty-state h2')).toBe(message);
   });
 
+  it('opens the page of a movie or a game, and only those', async () => {
+    await open('/search?query=zelda');
+    await answer({
+      results: [
+        game('1', 'Ocarina of Time'),
+        { ...game('2', 'The Movie'), provider: 'tmdb', mediaType: 'movie' },
+        { ...game('3', 'The Manga'), provider: 'anilist', mediaType: 'manga' },
+        game('4', ''),
+      ],
+    });
+    const links = Array.from(
+      harness.routeNativeElement?.querySelectorAll('li') ?? [],
+      (card) => card.querySelector('a')?.getAttribute('href') ?? null,
+    );
+    expect(links).toEqual(['/media/game/1', '/media/movie/2', null, null]);
+  });
+
   async function scrollDown() {
     reachBottom?.();
     await harness.fixture.whenStable();

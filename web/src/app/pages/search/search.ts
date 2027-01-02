@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { errorMessage } from '@core/api/error-message';
 import { PagedList } from '@core/paged-list/paged-list';
 import type { MediaSummary, MediaType } from '@domain/catalog';
-import { CatalogApi, MediaCard } from '@domain/catalog';
+import { CatalogApi, MediaCard, mediaPageLink } from '@domain/catalog';
 import { LanguageService, TranslatePipe } from '@i18n';
 import { Button } from '@ui/button/button';
 import { CardGrid } from '@ui/card/card-grid';
@@ -42,6 +42,8 @@ export class Search {
 
   readonly query = input<string>();
   readonly type = input('movie', { transform: toSearchType });
+
+  protected readonly mediaPageLink = mediaPageLink;
 
   protected readonly results = new PagedList<MediaSummary>(
     ({ reference: { provider, type, externalId } }) => `${provider}:${type}:${externalId}`,

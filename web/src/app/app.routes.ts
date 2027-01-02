@@ -25,6 +25,10 @@ export const routes: Routes = [
         loadComponent: () => import('@pages/search/search').then((m) => m.Search),
       },
       {
+        path: 'media/:type/:id',
+        loadComponent: () => import('@pages/media/media').then((m) => m.Media),
+      },
+      {
         path: '**',
         title: 'pages.notFound.title' satisfies TranslationKey,
         loadComponent: () => import('@pages/not-found/not-found').then((m) => m.NotFound),
