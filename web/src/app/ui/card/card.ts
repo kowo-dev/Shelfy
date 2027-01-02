@@ -59,9 +59,10 @@ export class Card {
   protected readonly chosen = computed(() => this.selecting() && this.selected());
   protected readonly row = computed(() => this.grid?.size() === 'row');
   private readonly shrink = computed(() => (this.chosen() && !this.row() ? ' scale-96' : ''));
+  protected readonly lift = computed(() => (this.row() ? '' : ' group-hover/card:-translate-y-1'));
 
   protected readonly areaClass =
-    'cursor-pointer truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg after:outline-offset-4 after:outline-brand-ink focus-visible:after:outline-2';
+    'cursor-pointer truncate text-left outline-none after:absolute after:inset-0 after:rounded-lg after:outline-offset-4 after:outline-focus focus-visible:after:outline-2';
   protected readonly hostClass = computed(() => {
     if (!this.row()) return 'block';
     const on = this.chosen() ? 'bg-fill' : 'hover:bg-fill-subtle';
@@ -69,10 +70,11 @@ export class Card {
   });
   protected readonly pictureClass = computed(() => {
     const ring = this.chosen() ? ' ring-2 ring-accent' : this.row() ? '' : ' ring-0';
-    return `aspect-2/3 ${this.row() ? 'w-14 shrink-0 rounded-sm' : 'rounded-lg'}${ring}${this.shrink()}`;
+    return `aspect-2/3 ${this.row() ? 'w-14 shrink-0 rounded-sm' : 'rounded-lg'}${ring}${this.shrink()}${this.lift()}`;
   });
   protected readonly overlayClass = computed(
-    () => `aspect-2/3 ${this.row() ? 'top-2 left-2 w-14' : 'inset-x-0 top-0'}${this.shrink()}`,
+    () =>
+      `aspect-2/3 ${this.row() ? 'top-2 left-2 w-14' : 'inset-x-0 top-0'}${this.shrink()}${this.lift()}`,
   );
   protected readonly picture = linkedSignal(() => (this.masked() ? null : this.imageUrl()));
 

@@ -19,7 +19,7 @@ const BUTTON_BASE =
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary: 'satin raise font-semibold text-on-brand',
   secondary:
-    'bg-button-secondary text-text backdrop-blur-xl hover:bg-button-secondary-hover aria-expanded:bg-button-secondary-hover aria-pressed:bg-text aria-pressed:font-semibold aria-pressed:text-background aria-pressed:hover:bg-primary-hover',
+    'bg-button-secondary text-text backdrop-blur-xl hover:bg-button-secondary-hover aria-expanded:bg-button-secondary-hover aria-pressed:bg-selected aria-[pressed=false]:bg-control aria-[pressed=false]:text-text-muted aria-[pressed=false]:hover:bg-control-hover aria-[pressed=false]:hover:text-text',
   danger: 'bg-danger-soft font-semibold text-danger-fg hover:bg-danger/25',
   ghost: 'hover:bg-fill',
 };

@@ -14,7 +14,7 @@ import { isPathActive } from '../nav-bar/nav-link';
     role: 'menuitem',
     class:
       'group/item text-text/90 hover:text-text hover:bg-fill-subtle flex h-13 w-full cursor-pointer items-center gap-3.5 rounded-2xl px-3.5 text-left text-base font-semibold whitespace-nowrap transition-[color,background-color] duration-base focus-visible:-outline-offset-2',
-    '[class]': "active() ? 'bg-control text-text' : ''",
+    '[class]': "active() ? 'bg-selected text-text' : ''",
     '[attr.aria-current]': "active() ? 'page' : null",
   },
   template: `

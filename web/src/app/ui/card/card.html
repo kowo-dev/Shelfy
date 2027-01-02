@@ -1,6 +1,6 @@
 <div class="contents" [shelfyLongPress]="!!selectLabel()" (longPressed)="toggle()">
   <div
-    class="relative overflow-hidden bg-surface-3 transition-[box-shadow,scale] duration-base after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-text/10"
+    class="relative overflow-hidden bg-surface-3 transition-[box-shadow,scale,translate] duration-base after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-text/10"
     [class]="pictureClass()"
   >
     @if (picture(); as url) {
@@ -70,6 +70,8 @@
   </div>
 
   <shelfy-card-actions
+    class="transition-[translate] duration-base"
+    [class]="lift()"
     [action]="action()"
     [editLabel]="editLabel()"
     [page]="page()"
@@ -81,7 +83,7 @@
 
   @if (selectLabel(); as label) {
     <div
-      class="pointer-events-none absolute transition-[scale] duration-base"
+      class="pointer-events-none absolute transition-[scale,translate] duration-base"
       [class]="overlayClass()"
     >
       <button

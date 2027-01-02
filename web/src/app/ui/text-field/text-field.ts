@@ -37,7 +37,7 @@ let nextId = 0;
         [attr.aria-required]="required() || null"
         [attr.aria-invalid]="error() ? true : null"
         [attr.aria-describedby]="error() ? id + '-error' : null"
-        class="h-13 w-full rounded-2xl bg-control px-4.5 text-base text-text caret-accent transition-[background-color,box-shadow] outline-none hover:bg-control-hover focus:bg-control-hover focus:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:inset-ring-[1.5px] aria-invalid:inset-ring-danger-fg"
+        class="h-13 w-full rounded-2xl bg-control px-4 text-base text-text caret-accent transition-[background-color,box-shadow] duration-base outline-none hover:bg-control-hover focus:bg-control-hover focus:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:inset-ring-2 aria-invalid:inset-ring-danger-fg"
         [class.pr-13]="type() === 'password'"
         (input)="value.set(control.value)"
         (blur)="touch.emit()"

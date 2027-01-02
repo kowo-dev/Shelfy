@@ -6,6 +6,7 @@
     "actions": {
       "cancel": "Cancel",
       "confirm": "Confirm",
+      "clear": "Clear",
       "close": "Close",
       "dismissNotification": "Dismiss notification",
       "retry": "Retry",
@@ -22,6 +23,15 @@
       "loading": "Loading",
       "noRating": "No rating",
       "rating": "{rating} out of {max}"
+    },
+    "mediaTypes": {
+      "movie": "Movies",
+      "tv_show": "TV shows",
+      "anime": "Anime",
+      "manga": "Manga",
+      "webtoon": "Webtoons",
+      "game": "Games",
+      "book": "Books"
     },
     "fields": {
       "required": "This field is required.",
@@ -78,8 +88,15 @@
     },
     "search": {
       "title": "Search",
-      "result": "Results found: {resultCount}",
-      "description": "Find something new for your shelf."
+      "results": "Results for “{query}”",
+      "description": "Find something new for your shelf.",
+      "field": "Search by title",
+      "type": "Type",
+      "noResults": "No results for “{query}”.",
+      "unavailable": {
+        "title": "This search is unavailable right now.",
+        "description": "Please try again later."
+      }
     }
   }
 }

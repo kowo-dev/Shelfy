@@ -1,8 +1,53 @@
+@let searched = query();
+
 <shelfy-page-hero
   [heading]="'pages.search.title' | translate"
   [description]="
-    resultCount()
-      ? ('pages.search.result' | translate: { resultCount: resultCount() })
+    searched
+      ? ('pages.search.results' | translate: { query: searched })
       : ('pages.search.description' | translate)
   "
 />
+
+<div class="mb-8 flex flex-wrap items-center gap-3">
+  <shelfy-searchbar
+    class="w-full lg:w-auto lg:flex-1"
+    [label]="'pages.search.field' | translate"
+    [focused]="!searched"
+    [value]="searched || ''"
+    (valueChange)="onQueryTyped($event)"
+  />
+  <shelfy-segmented
+    [label]="'pages.search.type' | translate"
+    [options]="searchTypes()"
+    [value]="type()"
+    (valueChange)="changeType($event)"
+  />
+</div>
+
+@if (search.isLoading()) {
+  <shelfy-spinner class="flex justify-center py-16" size="lg" />
+} @else if (search.error()) {
+  <shelfy-empty-state [heading]="errorMessage(search.error()) | translate" />
+} @else if (search.hasValue()) {
+  @if (search.value().unavailableProviders.length) {
+    <shelfy-empty-state
+      [heading]="'pages.search.unavailable.title' | translate"
+      [description]="'pages.search.unavailable.description' | translate"
+    />
+  } @else if (!search.value().items.length && searched) {
+    <shelfy-empty-state [heading]="'pages.search.noResults' | translate: { query: searched }" />
+  } @else {
+    <ul shelfyCardGrid="md">
+      @for (media of search.value().items; track media) {
+        <li class="min-w-0">
+          <shelfy-media-card
+            [media]="media"
+            [description]="media.year?.toString() ?? ''"
+            [masked]="!media.title"
+          />
+        </li>
+      }
+    </ul>
+  }
+}
